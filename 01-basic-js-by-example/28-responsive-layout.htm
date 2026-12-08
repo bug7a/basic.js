@@ -8,7 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- LIBRARY FILES: basic.css and basic.js come first, your own code after them -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.css">
         <script src="../basic/basic.js" type="text/javascript" charset="utf-8"></script>
 
@@ -141,6 +141,9 @@
                 });
 
             endGroup();
+
+            // MOTION: The drawer slides in and out. (Only the phone mode changes its transform.)
+            sidebar.setMotion("transform " + DRAWER_TIME + "ms");
 
         };
 
@@ -362,17 +365,17 @@
         // Tablet and desktop: the menu is in the row and pushes the content to the right.
         Layout.setMenuAsDrawer = function (isDrawer) {
 
+            // WHY: A new layout puts the menu at its new place at once, without the slide.
+            sidebar.dontMotion();
+
             if (isDrawer) {
                 sidebar.position = "absolute";                  // out of the row: it covers the content
                 sidebar.props({ left: 0, top: 0 });
                 sidebar.css.transform = "translateX(-100%)";    // at the left, outside the screen
-                // WHY: The jump out of the screen has no motion. The slide is on from the next frame.
-                basic.nextFrame().then(function () { sidebar.setMotion("transform " + DRAWER_TIME + "ms"); });
                 menuButton.show();
                 return;
             }
 
-            sidebar.setMotion("none");
             sidebar.position = "relative";                      // back in the row
             sidebar.css.transform = "none";
             menuButton.hide();

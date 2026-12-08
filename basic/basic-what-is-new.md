@@ -10,6 +10,22 @@ Naming rule for the additions: no new globals (one exception, the user's choice 
 
 ---
 
+## v26.12.08 (2026-12-08)
+
+### Fix: an Input with its own border keeps its text in its place on focus
+
+The user saw it in Ozden DB (2026-12-08): the placeholder of a field moved a little to the left when the field was
+clicked. The focus of `basic.css` makes the border of an Input 2px and takes 1px of the padding for it (15px -> 14px),
+so the text stays. A page that gives the border (`Input({ border: 1 })`) writes its width on the element, and that
+width stays on focus: only the padding changed, and the text moved 1px.
+
+- The `border` of an Input now also gives its `<input>` the class `basic_textbox-own-border`; `basic.css` keeps its
+  padding on focus (`padding: 12px 15px`, as `.minimal` does).
+- An Input without a `border` param looks and moves exactly as before (its 2px border of focus).
+- `basic.min.css` has the rule too. A page that loads an older `basic.min.js` with the new CSS sees no change.
+
+---
+
 ## v26.11.10 (2026-11-10)
 
 ### `stretch: 1` of a group

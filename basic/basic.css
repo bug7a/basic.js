@@ -11,10 +11,12 @@ SPDX-License-Identifier: Apache-2.0
 
 */
 
+/* WHY woff2 first: the same font, 121 KB instead of 228 KB (gzip) or 442 KB; the ttf is for a browser without woff2.
+   A page that preloads the font preloads the .woff2 (a preload of the .ttf would load both). */
 @font-face {
     
     font-family: opensans;
-    src: url(font/open-sans/OpenSans-Regular.ttf);
+    src: url(font/open-sans/OpenSans-Regular.woff2) format("woff2"), url(font/open-sans/OpenSans-Regular.ttf) format("truetype");
     font-display: block;
     
 }
@@ -22,7 +24,7 @@ SPDX-License-Identifier: Apache-2.0
 @font-face {
     
     font-family: opensans-bold;
-    src: url(font/open-sans/OpenSans-Bold.ttf);
+    src: url(font/open-sans/OpenSans-Bold.woff2) format("woff2"), url(font/open-sans/OpenSans-Bold.ttf) format("truetype");
     font-display: block;
     
 }
@@ -189,6 +191,13 @@ body {
     padding: 12px 15px;
     border: 0px solid steelblue;
     
+}
+
+/* WHY: a border the page gives (Input({ border: 1 })) stays on focus, so the padding stays too: the text does not move */
+.basic_textbox.basic_textbox-own-border:focus {
+
+    padding: 12px 15px;
+
 }
 
 .basic_textbox:disabled {

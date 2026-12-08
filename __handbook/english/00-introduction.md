@@ -96,6 +96,30 @@ basic.js calls the function named `start` when the page is ready. (Older pages w
 
 ---
 
+## Start a Project
+
+The quickest way is one command. It needs Node.js 18 or newer:
+
+```sh
+npm create basicjs@latest my-app
+cd my-app
+npx serve
+```
+
+It makes a folder with `index.htm`, your code in `app/`, and in `_basic/` basic.js, every OzdenUI component, the examples and this handbook. `AGENTS.md` and `CLAUDE.md` give the rules to AI coding tools (Claude Code, Codex, Cursor...). npm only copies the files: the app has no dependencies and no build step.
+
+`npm create basicjs@latest -- --list` shows the ready templates: a shop, a booking app, an admin panel, forms, a desktop app...
+
+By hand: copy the `basic` folder (`basic.min.js`, `basic.min.css` and the `font` folder) next to your page, and load the two files before your own script. The body stays empty:
+
+```html
+<link rel="stylesheet" href="basic/basic.min.css">
+<script src="basic/basic.min.js"></script>
+<script src="app.js"></script>
+```
+
+---
+
 ## Handbook File Structure
 
 This handbook exemplifies how you can use the library most efficiently, from basic to advanced levels:

@@ -158,12 +158,14 @@ The components of the kit for a new page, and their look on a light page and on 
 | Need | Component (file) | Light page | Dark page |
 |---|---|---|---|
 | A button | `SmartButton` (`smart-button.js`) | `ozden` (the default); `tone: "cyan"` for the main action | `ozdenDark`; `tone: "cyanDark"` |
+| The same button many times (a list, cards) | `LightButton` (`light-button.js`): the looks and the tones of SmartButton, lighter | `light`; `tone: "cyan"` | `dark`; `tone: "cyanDark"` |
 | A search box | `SearchInput` (`search-input.js`) | `ozden` | `ozdenDark` |
 | A check box, a radio button | `CheckBox` (`check-box.js`), `RadioButton` (`radio-button.js`) | `light` | `dark` |
 | A text field | `TextField` (`text-field.js`) and the fields made from it: `EmailField`, `PasswordField`, `PhoneField`, `NumberField`, `CurrencyField`, `UrlField`, `TextAreaField` (a file each) | `light` | `dark` |
 | A list | `ItemList` (`item-list.js`) | `ozden` (the default) | `ozdenDark` |
 | A dropdown | `SelectBox` (`select-box.js`) | `light` | `dark` |
-| A big table | `SmartTable` (`smart-table.js`) | `light` | `dark` |
+| A table | `DataTable` (`data-table.js`): only the rows near the scroll are made, so a long list is fast; rows of any height | `light` | `dark` |
+| Millions of rows, very many columns | `SmartTable` (`smart-table.js`) | `light` | `dark` |
 | A chart | `GraphBox` (`graph-box.js`) | the default | `theme: "dark"` |
 | A slider | `Slider` (`slider.js`) | `round` | `roundDark` |
 | A bubble, a popover | `Tooltip` (`tooltip.js`) | | |

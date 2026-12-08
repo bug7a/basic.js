@@ -4,6 +4,12 @@ Bu belgede basic.js kütüphanesine eklenen yeni özellikler, güncellemeler ve 
 
 ---
 
+## Versiyon 26.12.08
+
+*   **Düzeltme: kendi kenarlığı olan `Input` odakta yazısını yerinde tutar:** `Input({ border: 1 })` ile alana tıklanınca yazı ve placeholder 1px sola kayıyordu (odak, sayfanın kenarlığının yerini aldığı 2px'lik kenarlık için iç boşluktan 1px alıyordu). `border` verilmemiş `Input` değişmedi. Kaynak: `basic/basic-what-is-new.md`.
+
+---
+
 ## Versiyon 26.11.10
 
 *   **Grubun `stretch: 1` parametresi:** bir `VGroup` içinde genişliği verilmemiş (bir `HGroup` içinde yüksekliği verilmemiş) nesneler grubu enine doldurur: `VGroup({ align: "left top", stretch: 1 })`. `css: { alignItems: "stretch" }` yazmanın kısa yolu; o da eskisi gibi çalışır. Boyutu verilmiş nesne boyutunu korur. `group.stretch = 0`, `align`'ın verdiği yeri geri getirir. Kaynak: `basic/basic-what-is-new.md`.

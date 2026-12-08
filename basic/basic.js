@@ -2,12 +2,16 @@
 
 /*
 
-basic.js (v26.11.10) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
+basic.js (v26.12.08) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
 - Project Site: https://bug7a.github.io/basic.js/
 
-v26.11.10 is v26.09.18 plus the additions below. Every page and component written for the
+v26.12.08 is v26.09.18 plus the additions below. Every page and component written for the
 previous versions works unchanged (same defaults, same DOM), except the global names moved under
 basic.* in v26.10.25 (see below).
+
+WHAT IS NEW IN v26.12.08 (see basic/basic-what-is-new.md):
+- Fix:        an Input whose border the page gives (border: 1) keeps its text in its place on focus (it moved
+              1px: the focus of basic.css took 1px of the padding for a 2px border that the page's border replaced)
 
 WHAT IS NEW IN v26.11.10 (see basic/basic-what-is-new.md):
 - Groups:     stretch: 1: the items without a width (VGroup) / a height (HGroup) fill the group across
@@ -81,7 +85,7 @@ SPDX-License-Identifier: Apache-2.0
 "use strict";
 const basic = {};
 
-basic.version = "26.11.10";
+basic.version = "26.12.08";
 basic.library = "basic.js";
 basic.isReady = 0; // 1 after the page object is created (before start() runs).
 
@@ -2244,6 +2248,17 @@ class BTextBox extends Basic_UIComponent {
     // ÖZEL: renk, kenarlık, clickable ve metin özellikleri <input>'a gider (base setters use _textElem).
     get _textElem() {
         return this.inputElement || this.elem;
+    }
+
+    get border() {
+        return super.border;
+    }
+
+    // WHY the class: the focus of basic.css makes the border 2px and takes 1px of the padding for it, so the text
+    //     stays; a border the page gives stays on focus, so the padding must stay too (the text moved 1px). v26.12.08
+    set border($value) {
+        super.border = $value;
+        this.inputElement.classList.add("basic_textbox-own-border");
     }
 
     get title() {

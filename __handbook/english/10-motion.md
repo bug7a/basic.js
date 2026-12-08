@@ -123,6 +123,52 @@ const start = function () {
 };
 ```
 
+### Example 2: A box that opens again
+An object that is shown again and again (a dialog, a panel) starts each time from its start look. `.dontMotion()` puts it there at once, `.withMotion()` moves it to its place a moment later. A click on the box opens it again.
+
+```javascript
+let box = null;
+
+const start = function () {
+
+    HGroup();
+
+        box = Box({
+            width: 300,
+            height: 200,
+            color: "orangered"
+        });
+
+    endGroup();
+
+    // Once: which properties change with motion
+    box.setMotion("transform 0.3s, opacity 0.3s");
+
+    box.on("click", function () {
+        openBox();
+    });
+
+    openBox();
+
+};
+
+// It can be called again and again: each time the box comes up from the bottom.
+const openBox = function () {
+
+    // The start look, at once (without motion)
+    box.dontMotion();
+    box.opacity = 0;
+    box.css = { transform: "translateY(150px)" };
+
+    // A moment later, with motion
+    box.withMotion(function(self) {
+        self.opacity = 1;
+        self.css = { transform: "translateY(0px)" };
+    });
+
+};
+```
+
 ---
 
 ## Summary

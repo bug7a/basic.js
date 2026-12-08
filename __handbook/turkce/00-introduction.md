@@ -96,6 +96,30 @@ basic.js, sayfa hazır olunca `start` adlı fonksiyonu çağırır. (Eski sayfal
 
 ---
 
+## Bir Proje Başlatın
+
+En kısa yol tek bir komuttur. Node.js 18 veya üstü gerekir:
+
+```sh
+npm create basicjs@latest my-app
+cd my-app
+npx serve
+```
+
+Komut bir klasör oluşturur: `index.htm`, kendi kodunuz için `app/`, `_basic/` içinde de basic.js, OzdenUI'ın bütün bileşenleri, örnekler ve bu elkitabı. `AGENTS.md` ve `CLAUDE.md`, yapay zekâ kodlama araçlarına (Claude Code, Codex, Cursor...) kuralları verir. npm yalnızca dosyaları kopyalar: uygulamanın bağımlılığı ve derleme adımı yoktur.
+
+`npm create basicjs@latest -- --list` hazır şablonları gösterir: bir mağaza, bir rezervasyon uygulaması, bir yönetim paneli, formlar, bir masaüstü uygulaması...
+
+Elle: `basic` klasörünü (`basic.min.js`, `basic.min.css` ve `font` klasörü) sayfanızın yanına kopyalayın ve iki dosyayı kendi kodunuzdan önce yükleyin. body boş kalır:
+
+```html
+<link rel="stylesheet" href="basic/basic.min.css">
+<script src="basic/basic.min.js"></script>
+<script src="app.js"></script>
+```
+
+---
+
 ## Elkitabı (Handbook) Dosya Yapısı
 
 Elinizdeki bu elkitabı, kütüphaneyi en verimli biçimde nasıl kullanabileceğinizi temelden ileri düzeye doğru örneklendirir:

@@ -2,8 +2,8 @@
 
 A small library for building web applications in plain JavaScript. You create the objects on the screen (boxes, labels, buttons, inputs, images) directly in code, with their layout, style and behavior in one place.
 
-- **Version:** v26.11.10
-- **Size:** about 46 KB minified, about 14 KB gzipped
+- **Version:** v26.12.08
+- **Size:** about 47 KB minified, about 15 KB gzipped
 - **Dependencies:** none
 - **Build step:** none: add a `<script>` tag and open the page in a browser
 - **License:** Apache 2.0
@@ -64,6 +64,18 @@ The result:
 ![A label that says "Clicked: 2" over a "Click me" button, centered on the page](counter-example.png)
 
 The page needs three things from the `basic/` folder: `basic.min.js`, `basic.min.css` and `font/` (Open Sans, loaded by the CSS).
+
+### Or a whole project in one command
+
+A folder with your page, every [OzdenUI](https://github.com/bug7a/js-components) component, the examples, the handbook and the rules for AI coding tools (`AGENTS.md`, `CLAUDE.md`). It needs Node.js 18 or newer; npm only copies the files, the app has no dependencies and no build step:
+
+```sh
+npm create basicjs@latest my-app
+cd my-app
+npx serve
+```
+
+The ready templates (a shop, a booking app, an admin panel, forms, a desktop app...): `npm create basicjs@latest -- --list`.
 
 ---
 

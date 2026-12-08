@@ -8,7 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- LIBRARY FILES: basic.css and basic.js come first, then scroll-bar.js, your own code after them -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.css">
         <script src="../basic/basic.js" type="text/javascript" charset="utf-8"></script>
         <script src="../basic/scroll-bar.js" type="text/javascript" charset="utf-8"></script>
@@ -30,6 +30,7 @@
           does not scroll with the content.
         - It follows the size of the box and its content by itself (also rows added later).
         - Drag the bar with the mouse to scroll.
+        - bar_wideHitArea: 1 and showGrip: 1 make the bar easy to grab with a mouse. (See "Easy to grab".)
         - scrollBar.remove() takes it away and cleans all its events.
         - Firefox shows its own bar: css: { scrollbarWidth: "none" } hides it. (See Demo.scrollBox.)
 
@@ -127,6 +128,7 @@
                         Demo.defaultPanel();
                         Demo.autoHidePanel();
                         Demo.stylePanel();
+                        Demo.easyGrabPanel();
                         Demo.twoWayPanel();
                         Demo.darkPanel();
                         Demo.changingPanel();
@@ -287,6 +289,24 @@
                     bar_opacity: 0.45,
                     bar_mouseOverOpacity: 1,
                     bar_padding: 3,
+                    showDots: 0,
+                });
+            });
+
+        };
+
+        Demo.easyGrabPanel = function () {
+
+            const note = "bar_wideHitArea: 1 -> the thin bar is found in its wide area. "
+                + "showGrip: 1 -> three lines on the wide bar. Move the mouse near the bar.";
+
+            Demo.panel("Easy to grab", note, {}, function (box) {
+                ScrollBar({
+                    scrollableBox: box,
+                    bar_width: 4,
+                    bar_mouseOverWidth: 14,
+                    bar_wideHitArea: 1,
+                    showGrip: 1,
                     showDots: 0,
                 });
             });

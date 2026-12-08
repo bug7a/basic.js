@@ -123,6 +123,52 @@ const start = function () {
 };
 ```
 
+### Örnek 2: Yeniden açılan kutu
+Tekrar tekrar gösterilen bir nesne (bir dialog, bir panel) her seferinde başlangıç görünümünden başlar. `.dontMotion()` onu oraya anında koyar, `.withMotion()` biraz sonra hareketle yerine götürür. Kutuya tıklamak onu yeniden açar.
+
+```javascript
+let box = null;
+
+const start = function () {
+
+    HGroup();
+
+        box = Box({
+            width: 300,
+            height: 200,
+            color: "orangered"
+        });
+
+    endGroup();
+
+    // Bir kez: hangi özellikler hareketle değişecek
+    box.setMotion("transform 0.3s, opacity 0.3s");
+
+    box.on("click", function () {
+        openBox();
+    });
+
+    openBox();
+
+};
+
+// Tekrar tekrar çağrılabilir: her seferinde kutu aşağıdan gelir.
+const openBox = function () {
+
+    // Başlangıç görünümü, anında (hareketsiz)
+    box.dontMotion();
+    box.opacity = 0;
+    box.css = { transform: "translateY(150px)" };
+
+    // Biraz sonra, hareketle
+    box.withMotion(function(self) {
+        self.opacity = 1;
+        self.css = { transform: "translateY(0px)" };
+    });
+
+};
+```
+
 ---
 
 ## Özet

@@ -4,6 +4,12 @@ This document contains new features, updates, and changes added to the basic.js 
 
 ---
 
+## Version 26.12.08
+
+*   **Fix: an `Input` with its own border keeps its text in its place on focus:** with `Input({ border: 1 })` the text and the placeholder moved 1px to the left when the field was clicked (the focus took 1px of the padding for a 2px border that the page's border replaced). An `Input` without `border` is unchanged. Reference: `basic/basic-what-is-new.md`.
+
+---
+
 ## Version 26.11.10
 
 *   **`stretch: 1` of a group:** the objects without a width in a `VGroup` (without a height in an `HGroup`) fill the group across: `VGroup({ align: "left top", stretch: 1 })`. The short way of `css: { alignItems: "stretch" }`, which works as before. An object with a size keeps it. `group.stretch = 0` gives the place of `align` back. Reference: `basic/basic-what-is-new.md`.

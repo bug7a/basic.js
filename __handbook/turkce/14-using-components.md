@@ -158,12 +158,14 @@ Kitin yeni bir sayfa için bileşenleri ve açık ile koyu sayfadaki görünüş
 | İhtiyaç | Bileşen (dosya) | Açık sayfa | Koyu sayfa |
 |---|---|---|---|
 | Bir buton | `SmartButton` (`smart-button.js`) | `ozden` (varsayılan); ana iş için `tone: "cyan"` | `ozdenDark`; `tone: "cyanDark"` |
+| Aynı buton çok kez (bir liste, kartlar) | `LightButton` (`light-button.js`): SmartButton'ın görünüşleri ve tonları, daha hafif | `light`; `tone: "cyan"` | `dark`; `tone: "cyanDark"` |
 | Bir arama kutusu | `SearchInput` (`search-input.js`) | `ozden` | `ozdenDark` |
 | İşaret kutusu, radyo butonu | `CheckBox` (`check-box.js`), `RadioButton` (`radio-button.js`) | `light` | `dark` |
 | Bir metin alanı | `TextField` (`text-field.js`) ve ondan yapılan alanlar: `EmailField`, `PasswordField`, `PhoneField`, `NumberField`, `CurrencyField`, `UrlField`, `TextAreaField` (her biri kendi dosyasında) | `light` | `dark` |
 | Bir liste | `ItemList` (`item-list.js`) | `ozden` (varsayılan) | `ozdenDark` |
 | Açılır liste | `SelectBox` (`select-box.js`) | `light` | `dark` |
-| Büyük bir tablo | `SmartTable` (`smart-table.js`) | `light` | `dark` |
+| Bir tablo | `DataTable` (`data-table.js`): yalnız kaydırmanın yakınındaki satırlar yapılır, uzun bir liste de hızlıdır; satırlar her yükseklikte olabilir | `light` | `dark` |
+| Milyonlarca satır, çok sayıda sütun | `SmartTable` (`smart-table.js`) | `light` | `dark` |
 | Bir grafik | `GraphBox` (`graph-box.js`) | varsayılan | `theme: "dark"` |
 | Bir kaydırıcı | `Slider` (`slider.js`) | `round` | `roundDark` |
 | Bir baloncuk, bir açılır kutu | `Tooltip` (`tooltip.js`) | | |

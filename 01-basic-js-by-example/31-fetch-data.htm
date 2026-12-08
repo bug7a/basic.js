@@ -8,7 +8,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- LIBRARY FILES: basic.css and basic.js come first, your own code after them -->
-        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+        <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="stylesheet" type="text/css" href="../basic/basic.css">
         <script src="../basic/basic.js" type="text/javascript" charset="utf-8"></script>
 
@@ -112,6 +112,9 @@
                         // GROUP: The rows of the state that is shown
                         list = VGroup({ width: "100%", height: "auto", align: "left top", gap: 10, padding: [0, 4] });
                         endGroup();
+
+                        // MOTION: The pulse of the loading view: a change of the opacity of the list is slow.
+                        list.setMotion("opacity " + (PULSE_TIME / 1000) + "s");
 
                     endBox();
 
@@ -431,8 +434,6 @@
         // The gray rows fade out and in, again and again, until the data comes.
         Users.startPulsing = function () {
 
-            list.setMotion("opacity " + (PULSE_TIME / 1000) + "s");
-
             Users.stopPulse = list.every(PULSE_TIME, function () {
                 list.opacity = (list.opacity === 1) ? PULSE_OPACITY : 1;
             });
@@ -446,7 +447,8 @@
                 Users.stopPulse = null;
             }
 
-            list.setMotion("none");
+            // WHY: The rows of the next state are seen at once, they do not fade in.
+            list.dontMotion();
             list.opacity = 1;
 
         };
