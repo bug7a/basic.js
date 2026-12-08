@@ -18,7 +18,7 @@ Framework, derleme adımı ve CSS dosyası yoktur.
 | Kavramlar | `js/sections/concepts.js` | Altı temel fikir; her biri el kitabındaki bölümüne gider. |
 | Deneme alanı | `js/sections/playground.js` | Dört hazır örnek (sekmeler) ve düzenlenebilir canlı kod. |
 | Ekosistem | `js/sections/ecosystem.js` | El kitabı, bileşenler, şablonlar, VS Code araçları. |
-| Başlangıç | `js/sections/start.js` | Üç adım: basic klasörü, sayfa şablonu, `start()`. |
+| Başlangıç | `js/sections/start.js` | Tek komut (`npm create basicjs@latest my-app`), sonra elle üç adım: basic klasörü, sayfa şablonu, `start()`. |
 | Alt bölüm | `js/sections/footer.js` | Son sürümle gelenler ve alt bilgi. |
 
 Sayfayı kuran fonksiyon: `js/site.js` → `SiteApp.build()`.

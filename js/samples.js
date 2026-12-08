@@ -166,7 +166,7 @@ SAMPLES.concepts = [
     // Motion
     [
         "box.setMotion(\"left 0.3s, opacity 0.3s\");",
-        "",
+        "// Later (Ex: in a click):",
         "box.left = 200;     // It slides,",
         "box.opacity = 0.5;  // and fades.",
     ].join("\n"),
@@ -287,6 +287,12 @@ SAMPLES.playground = {
 };
 
 // *** GET STARTED:
+SAMPLES.createCommand = [
+    "npm create basicjs@latest my-app",
+    "cd my-app",
+    "npx serve",
+].join("\n");
+
 SAMPLES.pageTemplate = [
     "<!DOCTYPE html>",
     "<html>",

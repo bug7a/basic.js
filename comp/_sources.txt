@@ -1,4 +1,4 @@
-# Made by _make-standalone.sh (repository root). Do not edit: run the script again.
+# Made by _make-standalone.sh (repository root). To take a component out of the pages: delete its line, then run the script again (--in-place).
 # <file in comp/> <- <its source in the repository>
 tabs.min.js <- comp/tabs.js
 toast.min.js <- comp/toast.js

@@ -113,7 +113,10 @@ const TEXTS = {
 
         // GET STARTED
         startEyebrow: "GET STARTED",
-        startTitle: "Start in three steps",
+        startTitle: "Start a project",
+        quickTitle: "With one command",
+        quickText: "A folder with your page, every component, the examples, the handbook and the rules for AI coding tools. npm only copies the files: the app has no dependencies and no build step. It needs Node.js 18 or newer.",
+        byHandTitle: "Or by hand, in three steps",
         steps: [
             { title: "Get the basic folder", text: "Copy the basic folder (basic.min.js, basic.min.css and the font folder) next to your page." },
             { title: "Create a page", text: "Load the two files, then your own script. The body stays empty." },
@@ -125,8 +128,8 @@ const TEXTS = {
         // WHAT'S NEW
         newsEyebrow: "RELEASE",
         newsTitle: "New in v{version}",
-        newsText: "New since v26.09.18, for cleaner components and fitted pages. One change to check in older pages: since v26.10.25 five helpers are under basic.* (basic.num()…), and the old create* functions are gone.",
-        newsItems: ["basic.uiScale", "basic.scaleStyle()", "basic.applyStylePackage()", "basic.resolveTheme()", "basic.addCss()", "basic.isOn()", "Alpha()", "listenTo()", "onPageResize()", "after() / every()", "own()", "onHoverChange()", "setFocusRing()"],
+        newsText: "New since v26.09.18, for cleaner components, fitted pages and short ways for groups and borders. One change to check in older pages: since v26.10.25 five helpers are under basic.* (basic.num()…), and the old create* functions are gone.",
+        newsItems: ["basic.uiScale", "basic.scaleStyle()", "basic.applyStylePackage()", "basic.resolveTheme()", "basic.addCss()", "basic.isOn()", "Alpha()", "listenTo()", "onPageResize()", "after() / every()", "own()", "onHoverChange()", "setFocusRing()", "stretch: 1", "gap: [x, y]", "border: [0, 0, 0, 1]", "round: [12, 0]", "basic.zIndexAbove()"],
         newsLink: "Release notes",
 
         // COPY
@@ -232,7 +235,10 @@ const TEXTS = {
 
         // GET STARTED
         startEyebrow: "BAŞLAYIN",
-        startTitle: "Üç adımda başlayın",
+        startTitle: "Bir proje başlatın",
+        quickTitle: "Tek komutla",
+        quickText: "Sayfanız, bütün bileşenler, örnekler, el kitabı ve yapay zekâ kodlama araçlarının kuralları tek bir klasörde. npm yalnızca dosyaları kopyalar: uygulamanın bağımlılığı ve derleme adımı yoktur. Node.js 18 veya üstü gerekir.",
+        byHandTitle: "Ya da elle, üç adımda",
         steps: [
             { title: "basic klasörünü alın", text: "basic klasörünü (basic.min.js, basic.min.css ve font klasörü) sayfanızın yanına kopyalayın." },
             { title: "Bir sayfa oluşturun", text: "İki dosyayı, sonra kendi kodunuzu yükleyin. body boş kalır." },
@@ -244,8 +250,8 @@ const TEXTS = {
         // WHAT'S NEW
         newsEyebrow: "SÜRÜM",
         newsTitle: "v{version} ile gelenler",
-        newsText: "v26.09.18'den bu yana gelenler: daha temiz bileşenler ve page.fit ile sığdırılan sayfalar için. Eski sayfalarda bakılacak tek değişiklik: v26.10.25 ile beş yardımcı basic.* altına taşındı (basic.num()…), eski create* fonksiyonları kaldırıldı.",
-        newsItems: ["basic.uiScale", "basic.scaleStyle()", "basic.applyStylePackage()", "basic.resolveTheme()", "basic.addCss()", "basic.isOn()", "Alpha()", "listenTo()", "onPageResize()", "after() / every()", "own()", "onHoverChange()", "setFocusRing()"],
+        newsText: "v26.09.18'den bu yana gelenler: daha temiz bileşenler, page.fit ile sığdırılan sayfalar ve gruplar ile kenarlıklar için kısa yollar. Eski sayfalarda bakılacak tek değişiklik: v26.10.25 ile beş yardımcı basic.* altına taşındı (basic.num()…), eski create* fonksiyonları kaldırıldı.",
+        newsItems: ["basic.uiScale", "basic.scaleStyle()", "basic.applyStylePackage()", "basic.resolveTheme()", "basic.addCss()", "basic.isOn()", "Alpha()", "listenTo()", "onPageResize()", "after() / every()", "own()", "onHoverChange()", "setFocusRing()", "stretch: 1", "gap: [x, y]", "border: [0, 0, 0, 1]", "round: [12, 0]", "basic.zIndexAbove()"],
         newsLink: "Sürüm notları",
 
         // COPY

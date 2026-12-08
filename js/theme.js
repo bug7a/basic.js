@@ -130,6 +130,7 @@ SITE.ICON_PATHS = {
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     close: '<path d="M18 6 6 18M6 6l12 12"/>',
     arrow: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
     download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>',
     check: '<path d="m5 12 5 5L20 7"/>',
 };
@@ -503,7 +504,8 @@ SITE.createPre = function (code, language = "js", fontSize = 13) {
 //       endNewLine: 1, son satırın sonuna da "\n" ekler (düzenleyicideki görünmez son satır).
 SITE.codeHtml = function (code, language = "js", endNewLine = 0) {
 
-    const html = CodeHighlight.highlight(code, (language == "html" || language == "css") ? language : "js");
+    const KNOWN_LANGUAGES = ["html", "css", "text"];
+    const html = CodeHighlight.highlight(code, KNOWN_LANGUAGES.includes(language) ? language : "js");
     const indents = String(code).split("\n").map(function (line) {
         return /^[ \t]*/.exec(line)[0].replace(/\t/g, "    ").length;
     });
@@ -643,11 +645,11 @@ SITE.copy = function (text) {
     const T = SITE.T;
 
     const done = function () {
-        if (typeof Toast === "function") Toast.show({ key: "copy", type: "success", message: T.copied });
+        if (typeof Toast === "function") Toast.show({ key: "copy", type: "success", messageText: T.copied });
     };
 
     const fail = function () {
-        if (typeof Toast === "function") Toast.show({ key: "copy", type: "error", message: T.copyFailed });
+        if (typeof Toast === "function") Toast.show({ key: "copy", type: "error", messageText: T.copyFailed });
     };
 
     if (navigator.clipboard && window.isSecureContext) {
