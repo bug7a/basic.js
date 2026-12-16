@@ -244,6 +244,7 @@ StarRating({ styleName: "red", value: 4 });
 
 - **A component that moves gets an `animated` param** (`1` / `0`) and a `setAnimated()`. `animated: 0` leaves it exactly still.
 - **Small and quiet:** one duration and one curve, `0.25s cubic-bezier(0.2, 0.8, 0.2, 1)`; only `transform`, `opacity` and `box-shadow` move; nothing moves at the first view. The motion is set with `setMotion()` (`10-motion.md`).
+- **One owner for a motion:** a fixed time is basic.js's (`setMotion()`, `withMotion()`, `dontMotion()`). A time chosen at the change (it opens in 0.25 s and closes in 0.15 s, a pop, the release of a drag) is the component's own motion: the new value is set at once, and `elem.animate()` shows the way there from the look seen now (`comp/accordion.js`). Never `setMotionNow()`: the helpers write the transition again, and a time set by hand is lost.
 - **Less motion:** when the system asks for it, the component does not move:
 
 ```javascript

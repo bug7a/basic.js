@@ -103,7 +103,7 @@ The quickest way is one command. It needs Node.js 18 or newer:
 ```sh
 npm create basicjs@latest my-app
 cd my-app
-npx serve
+node _basic/tools/serve.js
 ```
 
 It makes a folder with `index.htm`, your code in `app/`, and in `_basic/` basic.js, every OzdenUI component, the examples and this handbook. `AGENTS.md` and `CLAUDE.md` give the rules to AI coding tools (Claude Code, Codex, Cursor...). npm only copies the files: the app has no dependencies and no build step.

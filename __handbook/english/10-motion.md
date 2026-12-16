@@ -175,4 +175,5 @@ const openBox = function () {
 - In basic.js, interface transitions are carried out via CSS `transition` and are most triggered with the `.setMotion` method.
 - `.withMotion()` should be used after DOM changes to solve performance and flickering issues in the browser.
 - `.dontMotion()` structures are used only on objects that need to jump instantly (e.g., tracking an element when scroll position is detected, etc.).
+- `setMotionNow()` is the inside of `setMotion()`: do not call it. A motion whose time is chosen at the moment of the change (a fast open and a faster close) is not a transition: set the new value at once and show the way with `elem.animate()` of the browser.
 - A motion that takes an object past the edge of its box (a jump, a lift, a scale, a slide in) is cut by that box: every Box and group cuts by default. Give the boxes around it `clipContent: 0` (see Box: "Content that moves out of its box").

@@ -2,12 +2,19 @@
 
 /*
 
-basic.js (v26.12.08) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
+basic.js (v26.12.16) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
 - Project Site: https://bug7a.github.io/basic.js/
 
-v26.12.08 is v26.09.18 plus the additions below. Every page and component written for the
+v26.12.16 is v26.09.18 plus the additions below. Every page and component written for the
 previous versions works unchanged (same defaults, same DOM), except the global names moved under
 basic.* in v26.10.25 (see below).
+
+WHAT IS NEW IN v26.12.16 (see basic/basic-what-is-new.md):
+- Fix: a page without <meta charset> loads the library (a character that is not a plain space stood in the code).
+
+WHAT IS NEW IN v26.12.09 (see basic/basic-what-is-new.md):
+- Fix:        Firefox shows no bar of its own on a Box that scrolls (basic.css hid it only with ::-webkit-scrollbar:
+              the bar of the browser was seen next to the ScrollBar); Chrome and Safari are unchanged
 
 WHAT IS NEW IN v26.12.08 (see basic/basic-what-is-new.md):
 - Fix:        an Input whose border the page gives (border: 1) keeps its text in its place on focus (it moved
@@ -85,7 +92,7 @@ SPDX-License-Identifier: Apache-2.0
 "use strict";
 const basic = {};
 
-basic.version = "26.12.08";
+basic.version = "26.12.16";
 basic.library = "basic.js";
 basic.isReady = 0; // 1 after the page object is created (before start() runs).
 
@@ -231,7 +238,7 @@ basic.num = function ($str, $type = "float") {
         const i = parseFloat($str);
         return Math.round(i * 100) / 100;
         
-    } else if ($type == "integer" || $type == "int") {
+    } else if ($type == "integer" || $type == "int") {
         return parseInt($str);
     }
 
@@ -1613,6 +1620,10 @@ class Basic_UIComponent {
         return this._motionString;
     }
 
+    // The inside of setMotion(): the transition at once. Not for new code (a component, a sample, a page): the 40 ms of
+    // setMotion(), the write-back of dontMotion() and withMotion() write the transition again, so a time set here is
+    // lost or a change jumps. A time chosen at the change is the code's own motion (elem.animate). It stays for
+    // setMotion() and for older pages.
     setMotionNow($motionString) {
 
         this._motionString = $motionString;

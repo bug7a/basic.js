@@ -4,6 +4,18 @@ This document contains new features, updates, and changes added to the basic.js 
 
 ---
 
+## Version 26.12.16
+
+*   **Fix: a page without `<meta charset>` loads the library:** one space in the code of `basic.js` was a non-breaking space, so a page that did not say its charset stopped with `Unexpected identifier` and stayed empty. Still write `<meta charset="UTF-8">` in every page: your own texts need it. Reference: `basic/basic-what-is-new.md`.
+
+---
+
+## Version 26.12.09
+
+*   **Fix: Firefox shows no bar of its own on a `Box` that scrolls:** in Firefox the bar of the browser was seen next to the `ScrollBar` of basic.js (`basic.css` hid it only with `::-webkit-scrollbar`, which Firefox does not know). Chrome and Safari are unchanged. Reference: `basic/basic-what-is-new.md`.
+
+---
+
 ## Version 26.12.08
 
 *   **Fix: an `Input` with its own border keeps its text in its place on focus:** with `Input({ border: 1 })` the text and the placeholder moved 1px to the left when the field was clicked (the focus took 1px of the padding for a 2px border that the page's border replaced). An `Input` without `border` is unchanged. Reference: `basic/basic-what-is-new.md`.
@@ -105,7 +117,7 @@ This document contains new features, updates, and changes added to the basic.js 
 *   **`parentBox` / `containerBox`:** Added so that objects can directly reference the main box (container) they are in.
 *   **`HGroup({ fit: 1 })`:** Added the feature for auto-layout groups (HGroup, VGroup, etc.) to automatically wrap their dimensions according to the objects inside them (shrink-to-fit).
 *   **`basic.storage`:** The structure previously located outside was moved to the `basic.storage` namespace. Also, features for checking with `has()` and deleting all data with `clear()` were added.
-*   **`basic.clock`:** Clock operations were gathered under the `basic.clock` roof. Structural updates such as `.millisecond` were made in variable names.
+*   **`basic.time`:** Clock operations were gathered under the `basic.time` roof. Structural updates such as `.millisecond` were made in variable names.
 *   **`basic.date`:** Date operations were gathered under the `basic.date` roof. New `.dayOfWeek` and `.dayOfMonth` properties were added to directly access information for that day.
 *   **`waitAndRun()`:** For performance management, a function was added that allows certain functions to be run in a controlled manner (debounced) and delayed with millisecond intervals.
 *   **`mergeIntoIfMissing(params, defaults)`:** A function was added that safely copies (merges) parameter objects, including nested (deep) objects, by adding only the missing properties without overwriting existing data.

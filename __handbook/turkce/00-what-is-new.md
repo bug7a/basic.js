@@ -4,6 +4,18 @@ Bu belgede basic.js kütüphanesine eklenen yeni özellikler, güncellemeler ve 
 
 ---
 
+## Versiyon 26.12.16
+
+*   **Düzeltme: `<meta charset>` yazmayan sayfa da kütüphaneyi yükler:** `basic.js` kodundaki bir boşluk bölünmez boşluktu; karakter kümesini söylemeyen sayfa `Unexpected identifier` hatasıyla duruyor ve boş kalıyordu. Yine de her sayfaya `<meta charset="UTF-8">` yazın: kendi yazılarınız için gerekir. Kaynak: `basic/basic-what-is-new.md`.
+
+---
+
+## Versiyon 26.12.09
+
+*   **Düzeltme: Firefox kayan bir `Box`'ta kendi barını göstermez:** Firefox'ta tarayıcının barı basic.js'in `ScrollBar`'ının yanında görünüyordu (`basic.css` onu yalnız Firefox'un tanımadığı `::-webkit-scrollbar` ile gizliyordu). Chrome ve Safari değişmedi. Kaynak: `basic/basic-what-is-new.md`.
+
+---
+
 ## Versiyon 26.12.08
 
 *   **Düzeltme: kendi kenarlığı olan `Input` odakta yazısını yerinde tutar:** `Input({ border: 1 })` ile alana tıklanınca yazı ve placeholder 1px sola kayıyordu (odak, sayfanın kenarlığının yerini aldığı 2px'lik kenarlık için iç boşluktan 1px alıyordu). `border` verilmemiş `Input` değişmedi. Kaynak: `basic/basic-what-is-new.md`.
@@ -105,7 +117,7 @@ Bu belgede basic.js kütüphanesine eklenen yeni özellikler, güncellemeler ve 
 *   **`parentBox` / `containerBox`:** Nesnelerin içinde bulundukları ana kutuyu (kapsayıcıyı) doğrudan referans alabilmesi için eklendi.
 *   **`HGroup({ fit: 1 })`:** Otomatik yerleşim gruplarının (HGroup, VGroup vs.) boyutlarını içerisindeki nesnelere göre otomatik sarması (shrink-to-fit) özelliği eklendi.
 *   **`basic.storage`:** Önceden dışarıda yer alan yapı `basic.storage` isim alanına taşındı. Ayrıca `has()` ile kontrol ve `clear()` ile tüm veriyi silme özellikleri eklendi.
-*   **`basic.clock`:** Saat işlemleri `basic.clock` çatısı altına toplandı. Değişken isimlerinde `.millisecond` gibi yapısal güncellemeler yapıldı.
+*   **`basic.time`:** Saat işlemleri `basic.time` çatısı altına toplandı. Değişken isimlerinde `.millisecond` gibi yapısal güncellemeler yapıldı.
 *   **`basic.date`:** Tarih işlemleri `basic.date` çatısı altına toplandı. O güne ait bilgilere doğrudan erişmek için yeni `.dayOfWeek` ve `.dayOfMonth` özellikleri eklendi.
 *   **`waitAndRun()`:** Performans yönetimi için, belirli fonksiyonların milisaniyelik gecikme aralıklarla kontrollü (debounced) çalıştırılmasını ve bekletilebilmesini sağlayan fonksiyon eklendi.
 *   **`mergeIntoIfMissing(params, defaults)`:** Parametre objelerini, iç içe objeler (deep) dahil olmak üzere, var olan verileri ezmeden sadece eksik kalan özellikleri ekleyip güvenle kopyalayan (merge) fonksiyon eklendi.

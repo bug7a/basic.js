@@ -68,6 +68,8 @@ const ScrollBar = function (params = {}) {
     let _startScrollTop = 0;
     let _mouseMoving = false;
     let _dragScrollBar = null; // "top" | "left" | null
+    const _isWide = { top: false, left: false }; // the mouse on the bar, or a drag
+    let _stopWaitingForMove = null; // the remover of the first mousemove after a drag
 
     // --- Helpers ---
 
@@ -91,7 +93,8 @@ const ScrollBar = function (params = {}) {
             _autoHideTimer = null;
             if (_destroyed) return;
 
-            if (_mouseMoving) {
+            // WHY the wide bar too: a scroll under the mouse (the wheel on the bar) hid the bar the mouse was on.
+            if (_mouseMoving || _isWide.top || _isWide.left) {
                 _mouseMoving = false;
                 _scheduleAutoHide();
                 return;
@@ -109,6 +112,18 @@ const ScrollBar = function (params = {}) {
 
     // --- Bar highlight / lowlight ---
 
+    // The opacity a shown bar has: brighter while the mouse is on it or it is dragged.
+    const _barOpacity = function (isTop) {
+        return _isWide[isTop ? "top" : "left"] ? box.bar_mouseOverOpacity : box.bar_opacity;
+    };
+
+    // WHY not bar_opacity: every scroll showed the bars with it, so a bar under the mouse (a drag, the wheel) went dim
+    //      and bright again: it flickered.
+    const _showBars = function () {
+        box.boxScrollBarTop.opacity = _barOpacity(true);
+        box.boxScrollBarLeft.opacity = _barOpacity(false);
+    };
+
     const _setBarState = function (isTop, highlight) {
 
         if (_destroyed) return;
@@ -118,9 +133,9 @@ const ScrollBar = function (params = {}) {
 
         bar[prop] = highlight ? box.bar_mouseOverWidth : box.bar_width;
         bar.color = highlight ? box.bar_mouseOverColor : box.bar_color;
-        bar.opacity = highlight ? box.bar_mouseOverOpacity : box.bar_opacity;
 
         _isWide[isTop ? "top" : "left"] = highlight;
+        bar.opacity = _barOpacity(isTop);
         _refreshGrip(isTop);
 
     };
@@ -131,8 +146,6 @@ const ScrollBar = function (params = {}) {
     const GRIP_LINE_GAP = 2;
     const GRIP_MIN_BAR_WIDTH = 6;  // A thinner wide bar has no room for the lines.
     const GRIP_END_ROOM = 6;       // The room the lines leave at the two ends of the bar.
-
-    const _isWide = { top: false, left: false };
 
     const _gripLineThickness = function () {
         return (box.bar_mouseOverWidth >= 12) ? 2 : 1;
@@ -160,33 +173,76 @@ const ScrollBar = function (params = {}) {
         const isShown = _isWide[isVertical ? "top" : "left"] && hasRoom;
 
         grip.opacity = isShown ? 1 : 0;
+        if (isShown) _placeGrip(grip, bar, isVertical);
 
     };
 
-    // GROUP: Three lines in the middle of a bar, across it (≡ on the vertical bar, ||| on the horizontal one).
-    const _createGrip = function (bar, isVertical) {
+    // A place in CSS px on the nearest pixel of the screen.
+    const _snapToScreen = function (value, ratio) {
+        return Math.round(value * ratio) / ratio;
+    };
+
+    // The lines in the pixels of the screen, drawn again when they changed (a zoom), in the middle of the wide bar.
+    const _placeGrip = function (grip, bar, isVertical) {
+
+        const ratio = window.devicePixelRatio || 1;
+        const thickness = Math.max(1, Math.round(_gripLineThickness() * ratio));
+        const gap = Math.max(1, Math.round(GRIP_LINE_GAP * ratio));
+        const length = Math.max(1, Math.round(_gripLineLength() * ratio));
+        const span = GRIP_LINE_COUNT * thickness + (GRIP_LINE_COUNT - 1) * gap;
+
+        if (grip.drawnRatio !== ratio) {
+            grip.drawnRatio = ratio;
+            grip.elem.innerHTML = _gripSvg(isVertical, thickness, gap, length, span);
+        }
+
+        const border = box.bar_border;
+        const along = span / ratio;
+        const across = length / ratio;
+        const barLength = (isVertical ? bar.height : bar.width) - border * 2;
+        const barThickness = box.bar_mouseOverWidth - border * 2;
+        const alongStart = _snapToScreen((barLength - along) / 2, ratio);
+        const acrossStart = _snapToScreen((barThickness - across) / 2, ratio);
+
+        grip.props(isVertical
+            ? { width: across, height: along, left: acrossStart, top: alongStart }
+            : { width: along, height: across, left: alongStart, top: acrossStart });
+
+    };
+
+    // The SVG of the three lines: one unit is one pixel of the screen, crispEdges puts each edge on a pixel.
+    const _gripSvg = function (isVertical, thickness, gap, length, span) {
+
+        const width = isVertical ? length : span;
+        const height = isVertical ? span : length;
+        let lines = "";
+
+        for (let i = 0; i < GRIP_LINE_COUNT; i++) {
+            const at = i * (thickness + gap);
+            lines += isVertical
+                ? '<rect x="0" y="' + at + '" width="' + length + '" height="' + thickness + '"/>'
+                : '<rect x="' + at + '" y="0" width="' + thickness + '" height="' + length + '"/>';
+        }
+
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 ' + width + " " + height
+            + '" preserveAspectRatio="none" shape-rendering="crispEdges" fill="' + box.bar_gripColor
+            + '" style="display:block">' + lines + "</svg>";
+
+    };
+
+    // BOX: Three lines in the middle of a bar, across it (≡ on the vertical bar, ||| on the horizontal one): one SVG.
+    // WHY one SVG drawn in the pixels of the screen: three boxes of 1 px on a zoomed window (a text size of 125 %: 1 px
+    //     is 1.25 pixels of the screen) began at three different parts of a pixel, so one line was thick, one thin.
+    const _createGrip = function (bar) {
 
         let grip = null;
 
         createIn(bar, function () {
-
-            const groupParams = { left: 0, top: 0, align: "center", gap: GRIP_LINE_GAP, opacity: 0 };
-            grip = isVertical ? VGroup(groupParams) : HGroup(groupParams);
-            grip.setMotion("opacity 0.2s");
-
-                for (let i = 0; i < GRIP_LINE_COUNT; i++) {
-                    Box({
-                        width: isVertical ? _gripLineLength() : _gripLineThickness(),
-                        height: isVertical ? _gripLineThickness() : _gripLineLength(),
-                        round: 1,
-                        color: box.bar_gripColor,
-                    });
-                }
-
-            endGroup();
-
+            grip = Box({ left: 0, top: 0, width: 1, height: 1, color: "transparent", opacity: 0 });
         });
 
+        grip.setMotion("opacity 0.2s");
+        grip.drawnRatio = 0;
         return grip;
 
     };
@@ -376,8 +432,7 @@ const ScrollBar = function (params = {}) {
         _syncPlacement();
 
         if (!box.neverHide) {
-            box.boxScrollBarTop.opacity = box.bar_opacity;
-            box.boxScrollBarLeft.opacity = box.bar_opacity;
+            _showBars();
         }
 
         _layoutBar(true);  // Dikey
@@ -432,7 +487,40 @@ const ScrollBar = function (params = {}) {
 
     };
 
-    const _exitDragging = function () {
+    // Is the mouse on this bar, or on its wide area? (The layer of the drag must be gone: it covers them.)
+    const _isMouseOnBar = function (isTop, event) {
+
+        const elem = (event) ? document.elementFromPoint(event.clientX, event.clientY) : null;
+        if (!elem) return false;
+
+        const bar = isTop ? box.boxScrollBarTop : box.boxScrollBarLeft;
+        const hitArea = isTop ? box.hitAreaTop : box.hitAreaLeft;
+        return bar.elem.contains(elem) || Boolean(hitArea && hitArea.elem.contains(elem));
+
+    };
+
+    // The bar under the mouse is wide, the other one thin.
+    const _setBarStatesByMouse = function (event) {
+        _setBarState(true, _isMouseOnBar(true, event));
+        _setBarState(false, _isMouseOnBar(false, event));
+        _scheduleAutoHide();
+    };
+
+    // WHY: a drag that ends on the bar leaves it wide, but the mouse was on the layer of the drag: when its next move is
+    //      already out of the bar, the browser gives the bar no "mouseout", and it would stay wide.
+    const _waitForMoveAfterDrag = function () {
+
+        if (_stopWaitingForMove) _stopWaitingForMove();
+
+        _stopWaitingForMove = box.listenTo(document, "mousemove", function (self, event) {
+            _stopWaitingForMove();
+            _stopWaitingForMove = null;
+            if (!_dragScrollBar) _setBarStatesByMouse(event);
+        }, true);
+
+    };
+
+    const _exitDragging = function (self, event) {
 
         _mouseMoving = false;
         _dragScrollBar = null;
@@ -444,9 +532,10 @@ const ScrollBar = function (params = {}) {
 
         if (_destroyed) return;
 
-        _setBarState(true, false);
-        _setBarState(false, false);
-        _scheduleAutoHide();
+        // WHY by the place of the mouse: every bar went thin here, and a mouse that was still on it made it wide again
+        //      with its next move (seen in WebKit).
+        _setBarStatesByMouse(event);
+        if (_isWide.top || _isWide.left) _waitForMoveAfterDrag();
 
     };
 
@@ -502,7 +591,7 @@ const ScrollBar = function (params = {}) {
         opacity: box.bar_opacity,
         visible: 0,
     });
-    box.boxScrollBarTop.setMotion("width 0.2s, opacity 0.5s");
+    box.boxScrollBarTop.setMotion("width 0.2s, opacity 0.2s");
 
     box.boxScrollBarLeft = Box({
         bottom: box.bar_padding,
@@ -514,7 +603,7 @@ const ScrollBar = function (params = {}) {
         opacity: box.bar_opacity,
         visible: 0,
     });
-    box.boxScrollBarLeft.setMotion("height 0.2s, opacity 0.5s");
+    box.boxScrollBarLeft.setMotion("height 0.2s, opacity 0.2s");
 
     const _dotDefaults = {
         width: box.bar_width,
@@ -531,8 +620,8 @@ const ScrollBar = function (params = {}) {
 
     // WHY only with their params: a page that does not ask for them gets the same objects as before.
     if (box.showGrip) {
-        box.gripTop = _createGrip(box.boxScrollBarTop, true);
-        box.gripLeft = _createGrip(box.boxScrollBarLeft, false);
+        box.gripTop = _createGrip(box.boxScrollBarTop);
+        box.gripLeft = _createGrip(box.boxScrollBarLeft);
     }
 
     // (made last: over the bars and the dots)
@@ -639,8 +728,7 @@ const ScrollBar = function (params = {}) {
 
     // Scroll alanı hover
     _eventRemovers.push(box.scrollableBox.on("mouseover", function () {
-        box.boxScrollBarTop.opacity = box.bar_opacity;
-        box.boxScrollBarLeft.opacity = box.bar_opacity;
+        _showBars();
         box.refreshDotButtons();
         _scheduleAutoHide();
     }));

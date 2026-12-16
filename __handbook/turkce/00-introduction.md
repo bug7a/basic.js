@@ -103,7 +103,7 @@ En kısa yol tek bir komuttur. Node.js 18 veya üstü gerekir:
 ```sh
 npm create basicjs@latest my-app
 cd my-app
-npx serve
+node _basic/tools/serve.js
 ```
 
 Komut bir klasör oluşturur: `index.htm`, kendi kodunuz için `app/`, `_basic/` içinde de basic.js, OzdenUI'ın bütün bileşenleri, örnekler ve bu elkitabı. `AGENTS.md` ve `CLAUDE.md`, yapay zekâ kodlama araçlarına (Claude Code, Codex, Cursor...) kuralları verir. npm yalnızca dosyaları kopyalar: uygulamanın bağımlılığı ve derleme adımı yoktur.

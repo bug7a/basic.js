@@ -244,6 +244,7 @@ StarRating({ styleName: "red", value: 4 });
 
 - **Hareket eden bir bileşen bir `animated` parametresi** (`1` / `0`) ve bir `setAnimated()` alır. `animated: 0` onu tamamen hareketsiz bırakır.
 - **Küçük ve sessiz:** tek bir süre ve tek bir eğri, `0.25s cubic-bezier(0.2, 0.8, 0.2, 1)`; yalnızca `transform`, `opacity` ve `box-shadow` hareket eder; ilk görünüşte hiçbir şey hareket etmez. Hareket `setMotion()` ile verilir (`10-motion.md`).
+- **Bir hareketin tek sahibi:** sabit bir süre basic.js'indir (`setMotion()`, `withMotion()`, `dontMotion()`). Değişiklik anında seçilen bir süre (0.25 s'de açılır, 0.15 s'de kapanır, bir zıplama, bir sürüklemenin bırakılışı) bileşenin kendi hareketidir: yeni değer hemen verilir, `elem.animate()` oraya giden yolu şu an görünen hâlinden gösterir (`comp/accordion.js`). Asla `setMotionNow()`: yardımcılar geçişi yeniden yazar ve elle verilen süre kaybolur.
 - **Daha az hareket:** sistem bunu istediğinde bileşen hareket etmez:
 
 ```javascript

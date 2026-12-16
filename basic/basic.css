@@ -249,6 +249,14 @@ body {
     height: 0px;
 }
 
+/* WHY: Firefox does not know ::-webkit-scrollbar: its own bar was seen next to the ScrollBar of basic.js.
+   Only where ::-webkit-scrollbar is not known, so Chrome, Safari and a component's own ::-webkit-scrollbar stay. */
+@supports not selector(::-webkit-scrollbar) {
+    .basic_box {
+        scrollbar-width: none;
+    }
+}
+
 .basic_box::-webkit-scrollbar-thumb {
     background: rgba(0, 0, 0, 0.15);
     border-radius: 6px;
