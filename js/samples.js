@@ -290,7 +290,7 @@ SAMPLES.playground = {
 SAMPLES.createCommand = [
     "npm create basicjs@latest my-app",
     "cd my-app",
-    "npx serve",
+    "node _basic/tools/serve.js",
 ].join("\n");
 
 SAMPLES.pageTemplate = [
