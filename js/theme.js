@@ -207,7 +207,8 @@ SITE.sectionIntro = function (eyebrow, title, lead = "", dark = 0, centered = 1)
 
     const L = SITE.L;
 
-    VGroup({ width: "100%", height: "auto", align: centered ? "center top" : "left top", gap: 14 });
+    // WHY: the letters of a heading (g, p, ş) pass its line box; without a lead under it the group would cut them.
+    VGroup({ clipContent: 0, width: "100%", height: "auto", align: centered ? "center top" : "left top", gap: 14 });
     that.elem.style.marginBottom = (L.mobile ? 18 : 30) + "px";
 
         SITE.eyebrow(eyebrow, dark);
