@@ -39,10 +39,12 @@ const CONFIG = {
     sourceURL: "https://github.com/bug7a/js-components/blob/main/basic/basic.js",
 
     // *** FACTS: (Tanıtımdaki sayılar. basic.min.js değişince güncelleyin.)
-    // basic/basic.min.js: 45.1 KB, gzip: 14.3 KB (v26.11.01)
-    sizeGzip: "14 KB",
-    componentCount: 69,
-    chapterCount: 16,
+    // basic/basic.min.js: 48.3 KB, gzip: 15.4 KB (v26.12.25)
+    sizeGzip: "15 KB",
+    // index/catalog.js: 91 bileşen (yayındaki katalogda 90). "90+": yeni bir bileşen gelince hemen eskimez.
+    componentCount: "90+",
+    // El kitabı sitesinin menüsündeki bölümler (webpage-handbook/js/config.js -> chapters)
+    chapterCount: 18,
     license: "Apache 2.0",
 
     // *** LIVE CODE:
