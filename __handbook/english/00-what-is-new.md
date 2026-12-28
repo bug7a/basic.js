@@ -4,6 +4,19 @@ This document contains new features, updates, and changes added to the basic.js 
 
 ---
 
+## Version 26.12.25
+
+*   **Fix: a button tapped on a phone does not stay in its look of the mouse:** `onHoverChange()` is no longer called by the tap of a finger (a phone sends the events of a mouse after a tap, and says that the mouse left only at the next tap somewhere else). A mouse is as before. What a tap must show too listens itself: `on("mouseenter", ...)`. Write a hover with `onHoverChange()`, not with `mouseover` / `mouseout`. Reference: `basic/basic-what-is-new.md`.
+
+---
+
+## Version 26.12.17
+
+*   **A `Button` shows the focus of the keyboard:** a button reached with the Tab key has a 2px line inside it, in the color of its text (it showed nothing). After a click there is no line. A button with its own ring (`setFocusRing(color)`) keeps it. Reference: `basic/basic-what-is-new.md`.
+*   **`setFocusRing()` without a color** draws a darker ring (`#3D7A6B`), seen on a light and on a dark page. With a color it is unchanged.
+
+---
+
 ## Version 26.12.16
 
 *   **Fix: a page without `<meta charset>` loads the library:** one space in the code of `basic.js` was a non-breaking space, so a page that did not say its charset stopped with `Unexpected identifier` and stayed empty. Still write `<meta charset="UTF-8">` in every page: your own texts need it. Reference: `basic/basic-what-is-new.md`.

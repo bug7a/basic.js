@@ -129,6 +129,14 @@ body {
     
 }
 
+/* WHY the color of the text: it is always seen on the face of the button. WHY inside: a group cuts what is outside. */
+.basic_button:focus-visible {
+    
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    
+}
+
 .basic_button:disabled {
     
     opacity: 0.6 !important;

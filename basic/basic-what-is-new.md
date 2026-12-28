@@ -10,6 +10,47 @@ Naming rule for the additions: no new globals (one exception, the user's choice 
 
 ---
 
+## v26.12.25 (2026-12-25)
+
+### Fix: the tap of a finger is not a mouse (`onHoverChange`)
+
+After a tap a phone sends the events of a mouse too (`mouseover`, `mouseenter`), and the ones that say the mouse left
+(`mouseout`, `mouseleave`) only at the next tap somewhere else. So a tapped button stayed in its look of the mouse
+until then.
+
+- `onHoverChange(func)`: `func(self, 1)` is not called for the tap of a finger; a mouse and a pen are as before.
+  `func(self, 0)` is always called. basic.js reads the kind of the pointer from the pointer events of the window.
+- What a tap must show too (a bubble, a long text that opens) listens itself: `on("mouseenter", ...)` and
+  `on("mouseleave", ...)`.
+- A look that changes with `mouseover` / `mouseout` written by hand still stays after a tap: write it with
+  `onHoverChange()`. In CSS: `@media (hover: hover) { .my-row:hover { ... } }`.
+- `node test/touch-hover.js` taps the objects of a page with a real touch in Chrome and tells which look stays.
+
+---
+
+## v26.12.17 (2026-12-17)
+
+### A Button shows the focus of the keyboard
+
+A `Button` reached with the Tab key showed nothing: `basic.css` takes the line of the browser away
+(`.basic_button:focus { outline: none }`) and gave nothing in its place, so a person who uses the keyboard did not know
+which button Enter would press. Found by `node test/focus-rings.js --keyboard`.
+
+- `basic.css`: `.basic_button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }`: a 2px line
+  inside the button, in the color of its text (the text is read on the button, so the line is seen on every color of
+  it). `:focus-visible`: only for the keyboard, a click shows nothing.
+- A Button with its own ring (`setFocusRing(color)`) keeps its own. Another look for all the buttons of a page:
+  `basic.addCss("my-button-focus", ".basic_button:focus-visible { outline-color: red; }")`.
+- `basic.min.css` has the rule too.
+
+### `setFocusRing()` without a color: `#3D7A6B`
+
+The default color was a soft turquoise (`rgba(95, 158, 160, 0.8)`, 2.3:1 on white; on a gray row under 2:1): too weak
+to be seen. The accent of the kit is 5:1 on white and 3.5:1 on a dark page (`#1A1A19`). `setFocusRing(color)` with a
+color is unchanged.
+
+---
+
 ## v26.12.16 (2026-12-16)
 
 ### Fix: a page without `<meta charset>` loads the library

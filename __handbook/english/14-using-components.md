@@ -157,7 +157,7 @@ The components of the kit for a new page, and their look on a light page and on 
 
 | Need | Component (file) | Light page | Dark page |
 |---|---|---|---|
-| A button | `SmartButton` (`smart-button.js`) | `ozden` (the default); `tone: "cyan"` for the main action | `ozdenDark`; `tone: "cyanDark"` |
+| A button | `SmartButton` (`smart-button.js`) | `ozden` (the default), or `light` (the same with no line at the bottom); `tone: "cyan"` for the main action | `ozdenDark`, or `dark`; `tone: "cyanDark"` |
 | The same button many times (a list, cards) | `LightButton` (`light-button.js`): the looks and the tones of SmartButton, lighter | `light`; `tone: "cyan"` | `dark`; `tone: "cyanDark"` |
 | A search box | `SearchInput` (`search-input.js`) | `ozden` | `ozdenDark` |
 | A check box, a radio button | `CheckBox` (`check-box.js`), `RadioButton` (`radio-button.js`) | `light` | `dark` |
@@ -169,7 +169,7 @@ The components of the kit for a new page, and their look on a light page and on 
 | A chart | `GraphBox` (`graph-box.js`) | the default | `theme: "dark"` |
 | A slider | `Slider` (`slider.js`) | `round` | `roundDark` |
 | A bubble, a popover | `Tooltip` (`tooltip.js`) | | |
-| A dialog | `Dialog` (`dialog.js`) | `ozden` (the default) | `ozdenDark` |
+| A dialog | `Dialog` (`dialog.js`) | `ozden` (the default), or `light` (the same, its buttons with no line at the bottom) | `ozdenDark`, or `dark` |
 | A loading screen | `LoadingScreen` (`loading-screen.js`) | | |
 | A page or a part that scrolls | `ScrollArea` (`scroll-area.js`): `ScrollArea({ gap: 20, padding: 40 })` ... `endGroup()`; in a group it takes the room the other objects leave | `light` | `dark` |
 

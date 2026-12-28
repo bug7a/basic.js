@@ -89,6 +89,8 @@ btnClose.onHoverChange(function (self, isOver) {
 });
 ```
 
+`onHoverChange()` fare içindir: parmağın dokunuşu onu çağırmaz, böylece telefonda hiçbir şey farenin görünümünde kalmaz.
+
 ---
 
 ## Erişilebilirlik: `role`, `aria`, `tabIndex` (v26.10.23)

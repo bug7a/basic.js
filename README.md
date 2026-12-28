@@ -2,7 +2,7 @@
 
 A small library for building web applications in plain JavaScript. You create the objects on the screen (boxes, labels, buttons, inputs, images) directly in code, with their layout, style and behavior in one place.
 
-- **Version:** v26.12.16
+- **Version:** v26.12.25
 - **Size:** about 48 KB minified, about 15 KB gzipped
 - **Dependencies:** none
 - **Build step:** none: add a `<script>` tag and open the page in a browser

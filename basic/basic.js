@@ -2,12 +2,20 @@
 
 /*
 
-basic.js (v26.12.16) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
+basic.js (v26.12.25) A lightweight JavaScript library for building web-based applications with simple code. No need to write HTML or CSS — just use basic JavaScript.
 - Project Site: https://bug7a.github.io/basic.js/
 
-v26.12.16 is v26.09.18 plus the additions below. Every page and component written for the
+v26.12.25 is v26.09.18 plus the additions below. Every page and component written for the
 previous versions works unchanged (same defaults, same DOM), except the global names moved under
 basic.* in v26.10.25 (see below).
+
+WHAT IS NEW IN v26.12.25 (see basic/basic-what-is-new.md):
+- Fix:        onHoverChange() is not called by the tap of a finger: on a phone the look of the mouse stayed on the
+              tapped object until the next tap somewhere else
+
+WHAT IS NEW IN v26.12.17 (see basic/basic-what-is-new.md):
+- Button:     a Button reached with the keyboard (Tab) shows a line in the color of its text (basic.css); nothing
+              after a click. setFocusRing() without a color draws a darker ring (#3D7A6B)
 
 WHAT IS NEW IN v26.12.16 (see basic/basic-what-is-new.md):
 - Fix: a page without <meta charset> loads the library (a character that is not a plain space stood in the code).
@@ -92,7 +100,7 @@ SPDX-License-Identifier: Apache-2.0
 "use strict";
 const basic = {};
 
-basic.version = "26.12.16";
+basic.version = "26.12.25";
 basic.library = "basic.js";
 basic.isReady = 0; // 1 after the page object is created (before start() runs).
 
@@ -139,6 +147,13 @@ const resizeDetection = {};
 // remove(): the elements whose cascade runs now. An object inside one of them is removed by that cascade, so it does
 // not run its own; any other object (Ex: a panel a component owns on page) runs its own cascade. (v26.11.05)
 const removeCascadeRoots = [];
+
+// The pointer that moved or pressed last: "mouse", "touch", "pen"; "": none yet. (v26.12.25, onHoverChange)
+// WHY: after a tap the browser sends the events of a mouse too (mouseover, mouseenter), and they do not say so.
+let lastPointerType = "";
+["pointerover", "pointerdown", "pointermove"].forEach(function (eventName) {
+    window.addEventListener(eventName, function (event) { lastPointerType = event.pointerType; }, { capture: true, passive: true });
+});
 
 const motionController = {};
 // WHY: WITH_MOTION_TIME must stay longer than DONT_MOTION_TIME: withMotion() runs after the transition of setMotion() is on.
@@ -1370,15 +1385,20 @@ class Basic_UIComponent {
 
     // The mouse comes on / leaves the object: func(self, isOver, event). Returns the remover function.
     // obj.onHoverChange(function (self, isOver) { self.color = isOver ? "#EEE" : "white"; })
+    // The tap of a finger is not a mouse: no call. (What a tap must show too: on("mouseenter").)
+    // WHY: a phone sends mouseenter after a tap, but mouseleave only at the next tap somewhere else, so a tapped
+    //      button stayed in its look of the mouse.
     onHoverChange($func) {
-        const removeEnter = this.on("mouseenter", function (self, event) { $func(self, 1, event); });
+        const removeEnter = this.on("mouseenter", function (self, event) {
+            if (lastPointerType !== "touch") $func(self, 1, event);
+        });
         const removeLeave = this.on("mouseleave", function (self, event) { $func(self, 0, event); });
         return function () { removeEnter(); removeLeave(); };
     }
 
     // A focus ring for the keyboard only (:focus-visible: not after a mouse click). "" or 0: no ring.
     // WHY: Components drew it by hand with focus / blur / mousedown events.
-    setFocusRing($color = "rgba(95, 158, 160, 0.8)") {
+    setFocusRing($color = "#3D7A6B") {
         basic.addCss("basic-focus-ring", ".basic-focus-ring:focus { outline: none; }" +
             ".basic-focus-ring:focus-visible { outline: 2px solid var(--basic-focus-ring); outline-offset: -2px; }");
         const el = this._textElem;

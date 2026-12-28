@@ -4,6 +4,19 @@ Bu belgede basic.js kütüphanesine eklenen yeni özellikler, güncellemeler ve 
 
 ---
 
+## Versiyon 26.12.25
+
+*   **Düzeltme: telefonda dokunulan düğme farenin görünümünde kalmaz:** `onHoverChange()` artık parmağın dokunuşuyla çağrılmaz (telefon dokunuştan sonra fare olaylarını da gönderir, farenin ayrıldığını ise ancak başka bir yere dokunulunca söyler). Farede değişen bir şey yok. Dokunuşun da göstermesi gereken şey kendisi dinler: `on("mouseenter", ...)`. Hover'ı `mouseover` / `mouseout` ile değil `onHoverChange()` ile yazın. Kaynak: `basic/basic-what-is-new.md`.
+
+---
+
+## Versiyon 26.12.17
+
+*   **`Button` klavye odağını gösterir:** Tab tuşuyla gelinen düğmenin içinde, yazısının renginde 2px'lik bir çizgi olur (eskiden hiçbir şey görünmüyordu). Tıklamadan sonra çizgi olmaz. Kendi halkası olan düğme (`setFocusRing(color)`) onu korur. Kaynak: `basic/basic-what-is-new.md`.
+*   **Renk verilmeyen `setFocusRing()`** daha koyu bir halka çizer (`#3D7A6B`): açık sayfada da koyu sayfada da görünür. Renk verilirse değişen bir şey yok.
+
+---
+
 ## Versiyon 26.12.16
 
 *   **Düzeltme: `<meta charset>` yazmayan sayfa da kütüphaneyi yükler:** `basic.js` kodundaki bir boşluk bölünmez boşluktu; karakter kümesini söylemeyen sayfa `Unexpected identifier` hatasıyla duruyor ve boş kalıyordu. Yine de her sayfaya `<meta charset="UTF-8">` yazın: kendi yazılarınız için gerekir. Kaynak: `basic/basic-what-is-new.md`.

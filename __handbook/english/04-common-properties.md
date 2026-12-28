@@ -89,6 +89,8 @@ btnClose.onHoverChange(function (self, isOver) {
 });
 ```
 
+`onHoverChange()` is for a mouse: the tap of a finger does not call it, so nothing stays in its look of the mouse on a phone.
+
 ---
 
 ## Accessibility: `role`, `aria`, `tabIndex` (v26.10.23)

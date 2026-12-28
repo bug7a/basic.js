@@ -25,7 +25,7 @@ const StarRatingDefaults = {
         star: { fontSize: 28, textColor: Black(0.2) },
         on: { textColor: "#F2B01E" },
         disabled: { opacity: 0.45 },
-        focus: { ringColor: "rgba(95, 158, 160, 0.6)" },
+        focus: { ringColor: "#3D7A6B" },
     },
 };
 
@@ -122,7 +122,7 @@ StarRating.styles = {
     light: StarRatingDefaults.style,
     dark: {
         star: { fontSize: 28, textColor: White(0.25) },
-        focus: { ringColor: "rgba(95, 179, 181, 0.7)" },
+        focus: { ringColor: "#65A293" },
     },
 };
 ```
@@ -235,7 +235,7 @@ StarRating({ styleName: "red", value: 4 });
 
 - **`box.role` ve `box.aria`** bir ekran okuyucuya bileşenin ne olduğunu söyler: `role: "slider"`, `aria-valuenow`, `aria-valuemax`. `box.aria = { ... }` yalnızca verilen anahtarları ayarlar.
 - **`box.tabIndex = 0`:** Tab tuşu ona ulaşır; kapalıyken `-1`.
-- **`box.setFocusRing(color)`:** klavye odağı için bir halka, tıklamadan sonra değil.
+- **`box.setFocusRing(color)`:** klavye odağı için bir halka, tıklamadan sonra değil. Güçlü bir renk verin: açık sayfada `#3D7A6B`, koyu sayfada `#65A293` (soluk renk görünmez). Halka, kutunun çocuklarının altına çizilir: çocuklar kenarı örtüyorsa (satırlar, bir ray) çizgiyi taşıyan bir `Box`'ı onların üstüne koyun ve `focus` olayında, `box.elem.matches(":focus-visible")` doğruysa gösterin.
 - **Enter ve Boşluk** basılan bir bileşende tıklama gibi çalışır; **oklar** bir değeri değiştirir. `event.preventDefault()` sayfanın kaymasını önler.
 
 ---

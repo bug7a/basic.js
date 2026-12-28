@@ -25,7 +25,7 @@ const StarRatingDefaults = {
         star: { fontSize: 28, textColor: Black(0.2) },
         on: { textColor: "#F2B01E" },
         disabled: { opacity: 0.45 },
-        focus: { ringColor: "rgba(95, 158, 160, 0.6)" },
+        focus: { ringColor: "#3D7A6B" },
     },
 };
 
@@ -122,7 +122,7 @@ StarRating.styles = {
     light: StarRatingDefaults.style,
     dark: {
         star: { fontSize: 28, textColor: White(0.25) },
-        focus: { ringColor: "rgba(95, 179, 181, 0.7)" },
+        focus: { ringColor: "#65A293" },
     },
 };
 ```
@@ -235,7 +235,7 @@ StarRating({ styleName: "red", value: 4 });
 
 - **`box.role` and `box.aria`** tell a screen reader what the component is: `role: "slider"`, `aria-valuenow`, `aria-valuemax`. `box.aria = { ... }` sets only the keys it is given.
 - **`box.tabIndex = 0`:** the Tab key reaches it; `-1` while it is disabled.
-- **`box.setFocusRing(color)`:** a ring for the keyboard focus, not after a click.
+- **`box.setFocusRing(color)`:** a ring for the keyboard focus, not after a click. Give it a strong color: `#3D7A6B` on a light page, `#65A293` on a dark one (a soft one is not seen). The ring is drawn under the children of the box: when they cover its edge (rows, a track), put a `Box` with the line over them and show it on `focus`, when `box.elem.matches(":focus-visible")`.
 - **Enter and Space** act like a click on a component that is pressed; **the arrows** change a value. `event.preventDefault()` keeps the page from scrolling.
 
 ---
