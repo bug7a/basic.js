@@ -30,6 +30,7 @@ Params:
 - `enabled: 1`
 - `ariaLabel: "Tabs"`
 - `onChange: function (self)`: self.value, self.previousValue, self.getActiveTab()
+- `onReselect: function (self)`: A click (or Enter / Space) on the active tab: self.value
 - `onClose: function (self, tab)`: Return false to keep the tab.
 - `onAdd: function (self)`
 - `styleName: "light"`: "light" ("classic": its old name), "modern", "dark", "minimal", "minimalDark" or a name added to Tabs.styles
